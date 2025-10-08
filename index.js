@@ -15,14 +15,14 @@ const port = process.env.PORT;
 //   password: process.env.PG_PASSWORD,
 //   port: process.env.PG_PORT,
 // });
-db.connect();
-
 // RENDER DB CONNECTION
 
 const db = new pg.Client({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false }
 });
+
+db.connect();
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static("public"));
