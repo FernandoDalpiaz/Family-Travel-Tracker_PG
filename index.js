@@ -36,7 +36,7 @@ let users = [
 
 async function checkVisisted() {
   const result = await db.query(
-    "SELECT country_code FROM visited_countries JOIN users ON users.id = user_id WHERE user_id = $1; ",
+    "SELECT country_code FROM visited_countries JOIN users_world ON users_world.id = user_id WHERE user_id = $1; ",
     [currentUserId]
   );
   let countries = [];
@@ -47,7 +47,7 @@ async function checkVisisted() {
 }
 
 async function getCurrentUser() {
-  const result = await db.query("SELECT * FROM users");
+  const result = await db.query("SELECT * FROM users_world");
   users = result.rows;
   return users.find((user) => user.id == currentUserId);
 }
@@ -102,7 +102,7 @@ app.post("/new", async (req, res) => {
   const color = req.body.color;
 
   const result = await db.query(
-    "INSERT INTO users (name, color) VALUES($1, $2) RETURNING *;",
+    "INSERT INTO users_world (name, color) VALUES($1, $2) RETURNING *;",
     [name, color]
   );
 
